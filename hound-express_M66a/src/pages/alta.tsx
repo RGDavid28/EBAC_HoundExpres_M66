@@ -35,10 +35,10 @@ const Alta = () => {
 const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
 
-  if (Object.values(guia).some(c => c.trim() === "")) {
+  if (Object.values(guia).some(c => String(c).trim() === "")) {
     alert("Todos los campos son obligatorios");
   return;
-  } 
+} 
 
   const response = await fetch("http://localhost:8000/ehoundexpress/api/guias/", {
     method: "POST",
@@ -76,42 +76,6 @@ const handleSubmit = async (e: React.FormEvent) => {
   }
 };
 
-
-
-
-
-
-/*const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (Object.values(guia).some(c => c.trim() === "")) {
-      alert("Todos los campos son obligatorios");
-      return;
-    }
-
-    const llave = guia.numeroGuia;
-
-    if (localStorage.getItem(llave)) {
-      alert("La guía ya existe");
-      return;
-    }
-
-    const { numeroGuia: numeroGuia, ...guiaGuardada } = guia;
-    localStorage.setItem(llave, JSON.stringify(guiaGuardada));
-
-    alert("Guía registrada con éxito");
-
-    setGuia({
-      numeroGuia: "",
-      remitente: "",
-      destinatario: "",
-      origen: "",
-      destino: "",
-      peso: "",
-      fecha: "",
-      estado: "",
-    });
-  }; */
 
   return (
     <main style={productsStyle} role="main">
@@ -277,6 +241,3 @@ const handleSubmit = async (e: React.FormEvent) => {
 };
 
 export default Alta;
-
-
-
